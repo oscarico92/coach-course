@@ -37,6 +37,8 @@ check("10 km en 50 min : VMA estimée 13,3", calcul_allures({"temps_objectif_min
 # temps objectif recopié par le modèle, converti par le code
 check("durées : 1 h 50, 1h45, 3 heures 45, 50 min, 1:50:00, 2 h",
       [duree_minutes(x) for x in ("1 h 50", "1h45", "3 heures 45", "50 min", "1:50:00", "2 h")] == [110, 105, 225, 50, 110, 120])
+check("durées h:mm et min:s : 1:50, 3:45, 45:30",
+      [duree_minutes(x) for x in ("1:50", "3:45", "45:30")] == [110, 225, 45.5])
 check("semi en « 1 h 50 » : allure cible 5:13",
       calcul_allures({"temps_objectif": "1 h 50", "distance_km": 21.0975}, CTX)["allure_cible"] == "5:13")
 for args in ({}, {"vma_kmh": 36}, {"temps_objectif": "rapide", "distance_km": 10}):

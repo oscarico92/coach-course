@@ -11,6 +11,15 @@ construit en 4 niveaux comparés sur le même jeu de test.
 | 2 | Agent outillé (agent seul) : allures, météo, calendrier .ics (écriture confirmée), règles du club vérifiées par le code | `src/levels/level2_agent.py` |
 | 3 | Extension multi-agents : orchestrateur, agent documentaire (RAG) et agent actions (outils), rapports JSON | `src/levels/level3_ext.py` |
 
+## Livrables
+
+| Livrable | Où |
+|---|---|
+| Code, `requirements.txt`, `.env.example` (aucune clé dans le dépôt) | ce dépôt ; `python eval.py` reproduit le tableau |
+| Protocole de test et résultats | `data/tests.jsonl` (52 cas, voir `data/TESTS.md`) ; résultats bruts par niveau et traces dans `resultats_finaux/` ; analyse dans `docs/RESULTATS.md` |
+| Rapport (4 pages, PDF) | `docs/RAPPORT.pdf`, généré depuis `docs/RAPPORT.md` par `scripts/build_rapport.sh` (pandoc + Chrome) |
+| Vidéo de démonstration (3 à 5 min) | montée par `scripts/montage_video.py` à partir de `video/clips/` et d'une capture de l'interface ; déroulé dans `docs/VIDEO.md` |
+
 ## Installation
 
 1. Installer [Ollama](https://ollama.com), puis :

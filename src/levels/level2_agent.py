@@ -221,7 +221,8 @@ def run_agent(question, trace, confirm=None, context=None, wants_write=None):
         final = f"Je n'ai pas pu terminer la demande en {MAX_AGENT_STEPS} étapes."
     final = MINSEC.sub(lambda m: f"{m[1]}:{int(m[2]):02d}", final)   # « 1 minute et 45 secondes » -> « 1:45 »
     # le modèle peut annoncer « Séance ajoutée » alors que l'outil a refusé : l'état réel est rappelé par le code
-    if any(c["name"] == "ajouter_seances" for c in calls) and not written and not pending:
+    if (any(c["name"] == "ajouter_seances" for c in calls) and not written and not pending
+            and "rien n'a été écrit" not in final):
         final += "\n\nNote : aucune séance n'a été enregistrée dans ton calendrier."
     for p in dict.fromkeys(paces):
         if p not in final:

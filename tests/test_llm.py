@@ -29,6 +29,10 @@ class FakeResponse:
     def json(self):
         return self._body
 
+    def raise_for_status(self):
+        if not self.ok:
+            raise RuntimeError(f"HTTP {self.status_code}")
+
 
 def fake_post(replies):
     sent = []
@@ -83,6 +87,10 @@ post = fake_post([FakeResponse(200, ok_body)])
 llm.requests.post = post
 llm.chat([{"role": "user", "content": "Q"}], model="gpt-6-luna")
 check("paramètre refusé une fois : plus envoyé ensuite", "temperature" not in post.sent[0]["json"])
+post = fake_post([FakeResponse(200, ok_body)])
+llm.requests.post = post
+llm.chat([{"role": "user", "content": "Q"}], model="autre-modele", temperature=0.7)
+check("refus propre au modèle : un autre modèle reçoit toujours la température", post.sent[0]["json"].get("temperature") == 0.7)
 post = fake_post([FakeResponse(401, {"error": {"message": "Incorrect API key"}})])
 llm.requests.post = post
 try:
@@ -109,6 +117,22 @@ try:
     check("clé absente : message explicite", False)
 except RuntimeError as e:
     check("clé absente : message explicite", ".env" in str(e))
+
+# 5. embeddings : lot refusé par Ollama (NaN de bge-m3) -> repassé texte par texte ; texte seul en échec -> point ajouté
+NAN = {"error": "failed to encode response: json: unsupported value: NaN"}
+llm.requests.post = post = fake_post([FakeResponse(500, NAN),
+                                      FakeResponse(200, {"embeddings": [[1.0]]}),
+                                      FakeResponse(500, NAN),
+                                      FakeResponse(200, {"embeddings": [[2.0]]})])
+vecs = llm.embed(["a", "b"])
+check("embeddings : lot NaN repassé texte par texte, texte en échec réessayé avec un point",
+      vecs == [[1.0], [2.0]] and [x["json"]["input"] for x in post.sent] == [["a", "b"], ["a"], ["b"], ["b ."]])
+llm.requests.post = post = fake_post([FakeResponse(500, {"error": "autre erreur"})])
+try:
+    llm.embed(["a", "b"])
+    check("embeddings : une autre erreur 500 n'est pas masquée", False)
+except RuntimeError:
+    check("embeddings : une autre erreur 500 n'est pas masquée", len(post.sent) == 1)
 
 print(f"\n{ok}/{total} tests réussis")
 sys.exit(0 if ok == total else 1)
