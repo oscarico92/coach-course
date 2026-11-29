@@ -241,3 +241,15 @@ violation, au lieu de samedi, conforme). Il retient désormais le meilleur candi
 change** : dans les traces archivées, tous les refus suivis d'une proposition n'avaient qu'une violation (le premier
 candidat qui améliore est alors le meilleur) ; le seul refus à plusieurs violations (task-009 avec qwen, semaine de
 7 séances, règle R6) reste sans solution par déplacement.
+
+## 11. Corrections de relecture (29/11/2026), sans effet sur les résultats mesurés
+
+- `duree_minutes` reconnaît aussi « 1:50 » (h:mm si le premier nombre est inférieur à 10, sinon min:s, ex. « 45:30 ») ;
+  aucune tâche du jeu de test n'écrit un temps sous cette forme.
+- `llm._UNSUPPORTED` retient les paramètres refusés par modèle : un refus de gpt-6-luna ne s'applique plus à un autre
+  modèle choisi ensuite dans l'interface. Les runs finaux n'utilisaient qu'un modèle par processus.
+- Niveau 2 : la note « aucune séance n'a été enregistrée » n'est plus ajoutée quand la réponse dit déjà que rien n'a
+  été écrit (refus de la proposition par l'utilisateur). Aucun contrôle de tâche ne porte sur cette phrase.
+- `llm.embed` : bge-m3 sous Ollama 0.18 renvoie parfois NaN pour un lot (erreur 500 « unsupported value: NaN »,
+  constatée au premier calcul de l'index sur une autre machine, lot des passages 96 à 127). Le lot est alors repassé
+  texte par texte. Les runs finaux utilisaient un index déjà en cache : aucun résultat ne change.

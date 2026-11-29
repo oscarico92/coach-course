@@ -26,8 +26,8 @@ SEED = 0
 PROVIDER = LLM_PROVIDER
 MODEL = LLM_MODEL
 # Paramètres refusés par le modèle OpenAI (temperature, seed, ou reasoning_effort pour un modèle sans
-# raisonnement) : retirés après un refus
-# et signalés une fois, car les mesures ne sont alors plus faites à la température demandée.
+# raisonnement) : retirés après un refus et signalés une fois, car les mesures ne sont alors plus faites à la
+# température demandée. Clés (modèle, paramètre) : un refus d'un modèle ne s'applique pas aux autres.
 _UNSUPPORTED = set()
 
 
@@ -107,7 +107,7 @@ def _chat_openai(messages, tools, model, temperature, seed):
     elif OPENAI_REASONING_EFFORT:
         payload["reasoning_effort"] = OPENAI_REASONING_EFFORT
     for _ in range(4):
-        sent = {k: v for k, v in payload.items() if k not in _UNSUPPORTED}
+        sent = {k: v for k, v in payload.items() if (model, k) not in _UNSUPPORTED}
         r = requests.post(f"{OPENAI_URL}/chat/completions", json=sent, timeout=300,
                           headers={"Authorization": f"Bearer {OPENAI_API_KEY}"})
         if r.status_code == 400:
@@ -116,8 +116,8 @@ def _chat_openai(messages, tools, model, temperature, seed):
             except ValueError:
                 err = {}
             param = err.get("param")
-            if param in ("temperature", "seed", "reasoning_effort") and param not in _UNSUPPORTED:
-                _UNSUPPORTED.add(param)
+            if param in ("temperature", "seed", "reasoning_effort") and (model, param) not in _UNSUPPORTED:
+                _UNSUPPORTED.add((model, param))
                 print(f"  [llm] {model} refuse « {param} » : paramètre retiré pour la suite ({err.get('message', '')[:120]})")
                 continue
         if not r.ok:   # message d'erreur de l'API affiché (la réponse ne contient pas la clé)
@@ -131,6 +131,12 @@ def _chat_openai(messages, tools, model, temperature, seed):
 
 
 def embed(texts, model=EMBED_MODEL):
+    """bge-m3 sous Ollama renvoie parfois NaN pour un lot (erreur 500 « unsupported value: NaN ») : le lot est
+    alors repassé texte par texte, et un texte qui échoue seul est réessayé avec un point ajouté."""
     r = requests.post(f"{OLLAMA_URL}/api/embed", json={"model": model, "input": texts}, timeout=300)
+    if r.status_code == 500 and "NaN" in r.text:
+        if len(texts) > 1:
+            return [v for t in texts for v in embed([t], model)]
+        r = requests.post(f"{OLLAMA_URL}/api/embed", json={"model": model, "input": [texts[0] + " ."]}, timeout=300)
     r.raise_for_status()
     return r.json()["embeddings"]

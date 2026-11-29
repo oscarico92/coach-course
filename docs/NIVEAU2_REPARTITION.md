@@ -1,5 +1,8 @@
 # Niveau 2 : répartition du travail
 
+> Document historique (semaine 3). Tout ce qui est listé ci-dessous a été fait : les outils sont implémentés
+> dans `src/tools/impl.py` et plus aucun n'est marqué `@todo`.
+
 ## Déjà fait (Oscar)
 
 | Fichier | Contenu |
@@ -10,7 +13,7 @@
 | `tests/test_agent_loop.py` | 8 tests de la boucle avec un LLM simulé (sans Ollama) |
 | `eval.py` | Contexte reproductible pour les tâches : date, météo et calendrier simulés, confirmation simulée |
 
-## À faire (binôme) : `src/tools/impl.py`
+## Fait (binôme) : `src/tools/impl.py`
 
 Remplacer chaque `raise NotImplementedError` et retirer le décorateur `@todo`. Le contrat exact
 (arguments et retours) est dans la docstring de chaque fonction.

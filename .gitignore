@@ -6,3 +6,9 @@ __pycache__/
 /results/
 data/index/
 calendar/*.ics
+
+# vidéo montée (scripts/montage_video.py)
+/video/coach-course_demo.mp4
+/docs/pdf/rapport.html
+/docs/pdf/architecture.svg
+/video/capture_demo.mp4

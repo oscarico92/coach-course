@@ -22,17 +22,23 @@ def _pace(kmh, km=1.0):
 
 
 DUREE_HMS = re.compile(r"^\s*(\d{1,2}):(\d{2}):(\d{2})\s*$")
+DUREE_HM = re.compile(r"^\s*(\d{1,2})\s*[:'’]\s*(\d{2})\s*$")   # « 1:50 » (h:mm) ou « 45:30 » (min:s)
 DUREE_H = re.compile(r"(\d{1,2})\s*(?:heures?|h)\s*(?:(\d{1,2})\s*(?:min(?:utes?)?)?)?", re.I)
 DUREE_MIN = re.compile(r"(\d{1,3})\s*(?:min(?:utes?)?|mn)\b", re.I)
 
 
 def duree_minutes(text):
     """Convertit un temps écrit par l'utilisateur en minutes : « 1 h 50 », « 1h50 », « 3 heures 45 »,
-    « 50 min », « 50 minutes », « 1:50:00 ». Lève ValueError si le texte n'est pas reconnu."""
+    « 50 min », « 50 minutes », « 1:50:00 », « 1:50 ». Lève ValueError si le texte n'est pas reconnu.
+    « a:bb » seul : heures et minutes si a < 10 (« 1:50 », « 3:45 »), sinon minutes et secondes (« 45:30 »)."""
     t = str(text).strip()
     m = DUREE_HMS.match(t)
     if m:
         return int(m[1]) * 60 + int(m[2]) + int(m[3]) / 60
+    m = DUREE_HM.match(t)
+    if m:
+        a, b = int(m[1]), int(m[2])
+        return a * 60 + b if a < 10 else a + b / 60
     m = DUREE_H.search(t)
     if m:
         return int(m[1]) * 60 + int(m[2] or 0)

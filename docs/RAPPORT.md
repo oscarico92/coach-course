@@ -1,9 +1,9 @@
 # Coach Course : un assistant de course à pied qui se mesure
 
-Projet IA générative 2026 · parcours Texte · [À COMPLÉTER : noms] · dépôt : [À COMPLÉTER : lien GitHub]
+Projet IA générative 2026 (Dr. Issam Falih) · parcours Texte · Nicolas Cottez et Oscar Schartz · dépôt :
+https://github.com/oscarico92/coach-course
 
-> Brouillon. Les passages marqués [À COMPLÉTER] attendent une information. Chiffres tirés de
-> `resultats_finaux/` (runs des 24 et 25/11/2026) et de `docs/RESULTATS.md`.
+Chiffres tirés de `resultats_finaux/` (runs des 24 et 25/11/2026, détail dans `docs/RESULTATS.md`).
 
 ## 1. Cas d'usage
 
@@ -13,34 +13,17 @@ calendrier de l'utilisateur (fichier .ics). **Action à valider** : ajouter des 
 
 - **Corpus** : 8 documents rédigés pour le projet (licence CC BY 4.0), aux valeurs volontairement précises (plans,
   zones, règles R1 à R7) qu'un LLM seul ne peut pas deviner, et 7 articles Wikipédia ; 150 passages indexés.
+
 - **Jeu de test** (`data/tests.jsonl`, 52 cas) : 25 questions dont la réponse est dans les documents, 5 sans réponse,
   5 ambiguës ou hors sujet, 17 tâches en plusieurs étapes (12 servant au réglage, 5 « non vues » écrites après).
   L'état final des tâches est vérifié par du code (calendrier relu dans le .ics, allures dans la réponse).
+
 - **Modèles** : qwen2.5:7b (ouvert, local, RTX 5060 8 Go) et gpt-6-luna (API fournie), sur le même code.
   Embeddings bge-m3 en local dans les deux cas.
 
 ## 2. Architecture
 
-```
-                  question
-                     |
-   +-----------------+-----------------+-----------------------------+
-   |                 |                 |                             |
-Niveau 0         Niveau 1          Niveau 2 : agent seul          Niveau 3 : multi-agents
-LLM + prompt     RAG               boucle bornée (10 étapes,      orchestrateur : classe
-                 découpage         20 000 tokens), écrite sans      DOC / ECRITURE / ACTION
-                 bge-m3 + BM25     framework                      + question OUI/NON écriture
-                 fusion RRF        6 outils (schémas JSON) :              | rapport JSON
-                 top 5             - lecture : rechercher_corpus,   +------+-------+
-                 seuil 0,45          semaine_plan, calcul_allures,  |              |
-                 citations           meteo, lire_calendrier       agent          agent
-                 abstention        - écriture : ajouter_seances   documentaire   actions
-                                     -> règles R1 R2 R5 R6 (code)  (niveau 1)    (niveau 2)
-                                     -> version conforme (code)       |              |
-                                     -> confirmation utilisateur      +-- rapport JSON --+
-                                     -> fichier .ics               repli : agent actions sans
-                                                                   outil -> agent documentaire
-```
+![Architecture : niveaux 0 à 3](architecture.svg)
 
 Composants écrits sans framework : client LLM (HTTP direct, Ollama et OpenAI), boucle de l'agent, validation des
 actions (règles du club, confirmation), évaluation (`eval.py`, contrôles des tâches, pass^3). Chaque exécution est
@@ -75,7 +58,7 @@ documentaire.
 **Évaluation.** Exactitude par mots-clés (`must_contain`), formats équivalents acceptés depuis le 24/11
 (« 4 min 58 s » = « 4:58 », « 13.3 » = « 13,3 »), runs archivés recalculés sans rappeler les modèles. Juge LLM
 calibré sur 20 cas annotés à la main : **accord 18/20 (90 %)**, 2 réponses justes rejetées, 0 réponse fausse
-acceptée (juge [À COMPLÉTER : modèle utilisé pour la calibration]). Il est donc prudent mais un peu sévère : le tableau
+acceptée (juge : gpt-6-luna). Il est donc prudent mais un peu sévère : le tableau
 repose sur les mots-clés, et le juge sert de contrôle (`--judge`), où il ne peut que rendre la notation plus stricte.
 
 ## 4. Résultats : niveaux 0 à 3
@@ -95,11 +78,15 @@ Recall@5 = 100 % et MRR = 0,89 pour les deux modèles (même recherche). \* Tâc
 6).
 
 **Lecture.**
+
 - **Le RAG fait l'essentiel sur les questions documentaires** (8 à 16 % → 96 à 100 %), quel que soit le modèle.
+
 - **L'agent seul dépend du modèle** : qwen2.5:7b n'exploite pas ses documents (20 %), gpt-6-luna si (100 %).
+
 - **L'extension corrige ce défaut pour le petit modèle** : +72 points d'exactitude, abstentions à tort de 60 % à 0 %.
   Avec gpt-6-luna, elle n'apporte rien en qualité (un cas perdu) et **réduit les tokens de 20 %**. Elle ne change
   pas les tâches, qui passent par le même agent actions.
+
 - **Plus le modèle est faible, plus l'architecture compte** ; avec un modèle fort, elle sert surtout le coût.
 
 ## 5. Analyse de cinq échecs
@@ -143,13 +130,19 @@ dépendante de la charge de la machine : 5,1 s puis 15,0 s au niveau 0 pour le m
 6 s mais il est facturé. Le niveau 3 économise 20 % des tokens avec gpt-6-luna.
 
 **Limites.**
+
 - Tâches « non vues » contaminées : task-h01 à h05 ont servi à corriger le niveau 2. De nouvelles tâches seraient
-  nécessaires pour mesurer la généralisation. [À COMPLÉTER si de nouvelles tâches sont ajoutées.]
+  nécessaires pour mesurer la généralisation.
+
 - Un run par configuration pour les questions et un pass^3 par niveau (17 tâches : une tâche vaut 6 points). Pour
   qwen, les tâches en échec changent d'un run à l'autre (task-009, 011, 012 et h05 au dernier).
+
 - Deux corrections de la métrique ont été faites après avoir vu des résultats ; elles sont datées et appliquées à
   tous les niveaux et aux deux modèles.
+
 - gpt-6-luna tourne sans raisonnement (`reasoning_effort: none`, imposé avec des outils sur l'API utilisée).
+
 - Le découpage et la recherche n'ont pas été comparés à des alternatives.
+
 - Dans l'interface, les questions de suivi sont réécrites en question autonome avant d'être passées au niveau :
   fonction non mesurée, le jeu de test ne contenant que des questions isolées.
