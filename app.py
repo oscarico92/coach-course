@@ -1,7 +1,7 @@
 """Interface : streamlit run app.py
 
 - conversation façon messagerie : historique de la session, « Régénérer », « Nouvelle conversation » ;
-- choix du modèle (qwen2.5:7b en local ou gpt-6-luna par l'API) et du niveau 0 à 3 (3 par défaut : l'assistant
+- choix du modèle (qwen2.5:7b en local ou gpt-6-luna par l'API, clé modifiable pour la session) et du niveau 0 à 3 (3 par défaut : l'assistant
   complet ; les autres niveaux servent à comparer, comme le demande la consigne) ;
 - questions de suivi (option) : la question est réécrite en question autonome à partir des derniers échanges
   (src/conversation.py), puis passée au niveau choisi, qui reste inchangé (hors évaluation) ;
@@ -39,9 +39,27 @@ labels = list(MODELS)
 default = next((i for i, (prov, _) in enumerate(MODELS.values()) if prov == LLM_PROVIDER), 0)
 model_label = st.sidebar.radio("Modèle", labels, index=default, key="modele")
 llm.PROVIDER, llm.MODEL = MODELS[model_label]
+# Clé API : celle de .env par défaut ; une clé saisie ici remplace celle-ci pour la session, en mémoire seulement
+# (jamais écrite sur le disque, donc jamais versionnée). Usage local : la variable est commune au processus Streamlit.
+llm.OPENAI_API_KEY = state.get("api_key") or OPENAI_API_KEY
 if llm.PROVIDER == "openai":
-    if not OPENAI_API_KEY:
-        st.sidebar.error("Clé absente : ajouter OPENAI_API_KEY dans .env (jamais dans le dépôt).")
+    with st.sidebar.expander("🔑 Clé API OpenAI", expanded=not llm.OPENAI_API_KEY):
+        if state.get("api_key"):
+            st.caption(f"Clé saisie pour cette session : …{state.api_key[-4:]}")
+        elif OPENAI_API_KEY:
+            st.caption(f"Clé du fichier .env : …{OPENAI_API_KEY[-4:]}")
+        else:
+            st.error("Aucune clé : en saisir une ci-dessous, ou l'ajouter dans .env.")
+        with st.form("cle_api", clear_on_submit=True, border=False):
+            new_key = st.text_input("Nouvelle clé", type="password", placeholder="Coller la clé ici")
+            if st.form_submit_button("Mettre à jour la clé", use_container_width=True) and new_key.strip():
+                state.api_key = new_key.strip()
+                st.rerun()
+        if state.get("api_key") and st.button("Revenir à la clé du .env", use_container_width=True):
+            del state["api_key"]
+            st.rerun()
+        st.caption("Gardée en mémoire pour cette session seulement : jamais écrite sur le disque ni envoyée sur "
+                   "GitHub. Ne pas la coller ailleurs (code, captures, vidéo).")
     if not llm.OPENAI_REASONING_EFFORT:
         llm.OPENAI_REASONING_EFFORT = "none"   # configuration mesurée dans le rapport (sans raisonnement)
 st.sidebar.caption("Les embeddings (bge-m3) restent calculés en local par Ollama.")
