@@ -1,0 +1,10 @@
+# Thème « Piste de nuit » (anthracite, accent orangé tartan). Complété par ui/theme.css, injecté par app.py.
+[theme]
+base = "dark"
+primaryColor = "#F06A43"
+backgroundColor = "#121417"
+secondaryBackgroundColor = "#1A1D21"
+textColor = "#ECEAE4"
+
+[client]
+toolbarMode = "minimal"

@@ -1,0 +1,155 @@
+/* Thème « Piste de nuit » de l'interface Streamlit (injecté par app.py).
+   Polices : Big Shoulders Display (titres), Instrument Sans (texte), JetBrains Mono (chiffres).
+   Sans réseau, les polices de repli du système s'appliquent ; le reste du thème fonctionne. */
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --cc-bg: #121417; --cc-side: #0D0F11; --cc-surface: #1A1D21; --cc-card: #171A1E; --cc-raise: #1E2227;
+  --cc-line: #23272C; --cc-line2: #2E3339; --cc-text: #ECEAE4; --cc-muted: #9AA0A6; --cc-soft: #C9C6BE;
+  --cc-dim: #4A5058; --cc-accent: #F06A43; --cc-accent-hover: #F48A6B;
+  --cc-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --cc-sans: 'Instrument Sans', system-ui, sans-serif;
+  --cc-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* ---------- base */
+.stApp { background: var(--cc-bg); font-family: var(--cc-sans); }
+.stApp p, .stApp li, .stApp label, .stApp input, .stApp textarea, .stApp button, .stApp td, .stApp th,
+.stApp [data-testid="stMarkdownContainer"] { font-family: var(--cc-sans); }
+.stApp h1, .stApp h2, .stApp h3 { font-family: var(--cc-display); font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+.stApp code { font-family: var(--cc-mono); }
+header[data-testid="stHeader"] { background: transparent; }
+[data-testid="stHeaderActionElements"] { display: none; }
+.block-container { padding-top: 2rem; padding-bottom: 1rem; max-width: 1500px; }
+
+/* ---------- barre latérale */
+section[data-testid="stSidebar"] { background: var(--cc-side); border-right: 1px solid var(--cc-line); }
+section[data-testid="stSidebar"] .block-container, section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] { padding-top: 1.5rem; }
+[data-testid="stWidgetLabel"] p { font-family: var(--cc-mono) !important; font-size: 11px !important; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--cc-muted) !important; }
+.cc-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 2px; }
+.cc-brand span { font-family: var(--cc-display); font-weight: 800; font-size: 30px; letter-spacing: 1px; text-transform: uppercase; color: var(--cc-text); }
+.cc-club { font-size: 13px; color: var(--cc-muted); letter-spacing: .3px; margin-bottom: 18px; }
+
+/* Boutons radio : Streamlit récent (label[data-testid="stRadioOption"], le rond dans le premier div de son div)
+   et plus ancien (label[data-baseweb="radio"], le rond dans son premier div) : les deux sont couverts. */
+
+/* modèle : bouton à deux positions */
+.st-key-modele [role="radiogroup"] { background: #181B1F; padding: 4px; border-radius: 10px; gap: 4px; flex-wrap: nowrap; }
+.st-key-modele [role="radiogroup"] > div { flex: 1 1 0; min-width: 0; }
+.st-key-modele [data-testid="stRadioOption"], .st-key-modele label[data-baseweb="radio"] { width: 100%; margin: 0;
+  padding: 8px 6px; min-height: 44px; border-radius: 7px; justify-content: center; cursor: pointer; box-sizing: border-box; }
+.st-key-modele [data-testid="stRadioOption"] > div > div:first-child,
+.st-key-modele label[data-baseweb="radio"] > div:first-child { display: none; }
+.st-key-modele [data-testid="stRadioOption"]:has(input:checked),
+.st-key-modele label[data-baseweb="radio"]:has(input:checked) { background: #262A30; }
+.st-key-modele [data-testid="stRadioOption"] p, .st-key-modele label[data-baseweb="radio"] p { font-size: 13px;
+  text-align: center; color: var(--cc-muted); line-height: 1.3; margin: 0; }
+.st-key-modele [data-testid="stRadioOption"]:has(input:checked) p,
+.st-key-modele label[data-baseweb="radio"]:has(input:checked) p { color: var(--cc-text); font-weight: 600; }
+
+/* niveaux : couloirs de piste, le numéro en grand */
+.st-key-niveau, .st-key-niveau [data-testid="stRadio"], .st-key-niveau [data-testid="stRadio"] > div,
+.st-key-niveau [role="radiogroup"] { width: 100% !important; max-width: none !important; }
+.st-key-niveau [role="radiogroup"] { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--cc-line); }
+.st-key-niveau [role="radiogroup"] > div { width: 100%; }
+.st-key-niveau [data-testid="stRadioOption"], .st-key-niveau label[data-baseweb="radio"] { width: 100%; margin: 0;
+  padding: 8px 10px; min-height: 58px; border-bottom: 1px solid var(--cc-line); align-items: center; cursor: pointer;
+  box-sizing: border-box; display: flex; }
+.st-key-niveau [data-testid="stRadioOption"] > div > div:first-child,
+.st-key-niveau label[data-baseweb="radio"] > div:first-child { display: none; }
+.st-key-niveau [data-testid="stRadioOption"]:has(input:checked),
+.st-key-niveau label[data-baseweb="radio"]:has(input:checked) { background: #1C2025; }
+.st-key-niveau [data-testid="stRadioOption"] p, .st-key-niveau label[data-baseweb="radio"] p { font-size: 15px;
+  font-weight: 600; color: var(--cc-text); margin: 0; line-height: 40px; }
+.st-key-niveau [data-testid="stRadioOption"] p::first-letter, .st-key-niveau label[data-baseweb="radio"] p::first-letter {
+  font-family: var(--cc-display); font-weight: 800; font-size: 38px; line-height: 40px; color: var(--cc-dim);
+  float: left; margin-right: 16px; font-variant-numeric: tabular-nums; }
+.st-key-niveau [data-testid="stRadioOption"]:has(input:checked) p::first-letter,
+.st-key-niveau label[data-baseweb="radio"]:has(input:checked) p::first-letter { color: var(--cc-accent); }
+
+/* ---------- boutons */
+.stButton > button, .stDownloadButton > button, [data-testid="stFormSubmitButton"] > button {
+  min-height: 44px; border-radius: 10px; border: 1px solid var(--cc-line2); background: transparent; color: var(--cc-text); font-weight: 500; }
+.stButton > button:hover, .stDownloadButton > button:hover, [data-testid="stFormSubmitButton"] > button:hover {
+  border-color: var(--cc-accent); color: var(--cc-text); }
+button[data-testid="stBaseButton-primary"], button[kind="primary"] { background: var(--cc-accent) !important; border: 0 !important;
+  color: #121417 !important; font-weight: 600 !important; }
+button[data-testid="stBaseButton-primary"]:hover, button[kind="primary"]:hover { background: var(--cc-accent-hover) !important; }
+button[data-testid="stBaseButton-primary"] p, button[kind="primary"] p { color: #121417 !important; }
+
+/* exemples de questions (conversation vide) */
+[class*="st-key-exemple"] button { justify-content: flex-start; text-align: left; border-radius: 999px; padding: 8px 18px;
+  color: var(--cc-soft); }
+
+/* ---------- en-tête de la conversation */
+.cc-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  padding-bottom: 14px; border-bottom: 1px solid var(--cc-line); margin-bottom: 6px; }
+.cc-head h1 { margin: 0; padding: 0; font-size: 44px; line-height: 1; }
+.cc-meta { font-family: var(--cc-mono); font-size: 12px; color: var(--cc-muted); }
+
+/* ---------- messages */
+[data-testid="stChatMessageAvatarUser"], [data-testid="stChatMessageAvatarAssistant"] { display: none; }
+[data-testid="stChatMessage"] { background: transparent; padding: 0; gap: 0; margin-bottom: 18px; }
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) { margin-left: auto; width: fit-content; max-width: 78%;
+  background: var(--cc-raise); border: 1px solid #2A2F35; border-radius: 18px 18px 4px 18px; padding: 12px 18px; }
+[data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] p { font-size: 16px; line-height: 1.6; }
+.cc-coach { font-family: var(--cc-mono); font-size: 11px; letter-spacing: 2px; color: var(--cc-accent); }
+.cc-asked { font-family: var(--cc-mono); font-size: 12px; color: var(--cc-muted); }
+.cc-foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 2px; }
+.cc-chip { font-family: var(--cc-mono); font-size: 12px; padding: 4px 10px; border: 1px solid var(--cc-line2); border-radius: 999px; color: var(--cc-soft); }
+.cc-chip.cc-warn { color: var(--cc-muted); border-style: dashed; }
+
+/* carte de confirmation */
+[class*="st-key-carte"] { border-color: #3A3F46 !important; border-radius: 16px !important; background: var(--cc-card); }
+.cc-card-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-bottom: 12px;
+  border-bottom: 1px solid #2A2F35; }
+.cc-card-title { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; color: var(--cc-text); }
+.cc-table-wrap { overflow-x: auto; }
+table.cc-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 4px 0 2px; border: 0; }
+table.cc-table td { padding: 11px 8px; border: 0; border-bottom: 1px solid var(--cc-line); color: var(--cc-text); vertical-align: top; }
+table.cc-table td.cc-d { font-family: var(--cc-mono); color: var(--cc-muted); white-space: nowrap; padding-left: 0; }
+table.cc-table td.cc-km { font-family: var(--cc-mono); text-align: right; white-space: nowrap; padding-right: 0; }
+.cc-tag { font-family: var(--cc-mono); font-size: 11px; padding: 3px 8px; border-radius: 999px; border: 1px solid #3A3F46; color: var(--cc-muted); white-space: nowrap; }
+.cc-tag.cc-hot { color: var(--cc-accent); border-color: var(--cc-accent); }
+
+/* trace et alertes */
+[data-testid="stExpander"] details { border: 1px solid var(--cc-line); border-radius: 10px; background: transparent; }
+[data-testid="stExpander"] summary p { font-size: 13px; color: var(--cc-soft); }
+[data-testid="stAlert"] { border-radius: 12px; }
+
+/* saisie */
+[data-testid="stChatInput"] { background: var(--cc-surface); border: 1px solid var(--cc-line2); border-radius: 14px; }
+[data-testid="stChatInput"] textarea { font-family: var(--cc-sans); font-size: 15px; }
+[data-testid="stChatInputSubmitButton"] { background: var(--cc-accent) !important; color: #121417 !important; border-radius: 10px !important; }
+[data-testid="stChatInputSubmitButton"] svg { fill: #121417 !important; color: #121417 !important; }
+
+/* ---------- colonne de droite : calendrier et météo */
+.cc-sec { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 4px 0 12px; }
+.cc-sec h2 { margin: 0; padding: 0; font-size: 28px; line-height: 1; }
+.cc-sec .cc-km { font-family: var(--cc-mono); font-size: 14px; color: var(--cc-accent); }
+.cc-sec .cc-src { font-family: var(--cc-mono); font-size: 11px; color: var(--cc-muted); }
+.cc-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+.cc-day { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 9px 0 11px; border-radius: 10px; border: 1px solid var(--cc-raise); }
+.cc-day.cc-busy { background: #1C2025; border-color: var(--cc-line2); }
+.cc-day.cc-today { border-color: var(--cc-soft); }
+.cc-day .cc-l { font-family: var(--cc-mono); font-size: 11px; color: var(--cc-muted); }
+.cc-day .cc-n { font-family: var(--cc-display); font-weight: 700; font-size: 21px; color: var(--cc-text); line-height: 1; }
+.cc-dot { width: 6px; height: 6px; border-radius: 999px; background: transparent; }
+.cc-dot.cc-hot { background: var(--cc-accent); }
+.cc-dot.cc-easy { background: var(--cc-soft); }
+.cc-row { display: flex; gap: 14px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--cc-line); }
+.cc-row .cc-rd { font-family: var(--cc-mono); font-size: 12px; color: var(--cc-muted); width: 74px; flex-shrink: 0; }
+.cc-row .cc-rt { flex-grow: 1; font-size: 14px; line-height: 1.4; color: var(--cc-text); }
+.cc-row .cc-rk { font-family: var(--cc-mono); font-size: 12px; color: var(--cc-soft); white-space: nowrap; }
+.stApp p.cc-empty, .cc-empty { font-size: 13px; color: var(--cc-muted); line-height: 1.5; margin: 6px 0 10px; }
+.cc-wx { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.cc-wd { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 9px 0; border-radius: 10px; border: 1px solid var(--cc-line); }
+.cc-wd.cc-alert { border-color: var(--cc-accent); }
+.cc-wd .cc-l { font-family: var(--cc-mono); font-size: 11px; color: var(--cc-muted); }
+.cc-wd .cc-t { font-family: var(--cc-mono); font-size: 14px; color: var(--cc-text); }
+.cc-wd .cc-w { font-family: var(--cc-mono); font-size: 11px; color: var(--cc-muted); white-space: nowrap; }
+.stApp p.cc-note, .cc-note { font-size: 13px; color: var(--cc-soft); line-height: 1.5; margin: 10px 0 0; }
+.cc-note b { color: var(--cc-accent); font-weight: 600; }
+.cc-spacer { height: 28px; }
+.stApp p.cc-units, .cc-units { font-family: var(--cc-mono); font-size: 11px; color: var(--cc-muted); margin: 8px 0 0; }
