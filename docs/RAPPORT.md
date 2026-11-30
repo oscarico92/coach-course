@@ -1,6 +1,6 @@
 # Coach Course : un assistant de course à pied qui se mesure
 
-Projet IA générative 2026 (Dr. Issam Falih) · parcours Texte · Nicolas Cottez et Oscar Schartz · dépôt :
+Projet IA générative 2026 (Dr. Issam Falih) · parcours Texte · Nicolas Cottez et Oscar Schwartz · dépôt :
 https://github.com/oscarico92/coach-course
 
 Chiffres tirés de `resultats_finaux/` (runs des 24 et 25/11/2026, détail dans `docs/RESULTATS.md`).
