@@ -1,0 +1,83 @@
+{
+  "voix": "fr-FR-DeniseNeural",
+  "segments": [
+    {
+      "id": "01_intro",
+      "debut": 0.4,
+      "fin": 10.0,
+      "texte": "Voici Coach Course, l'assistant du club fictif Foulées ECE. Quatre niveaux, mesurés sur le même jeu de cinquante-deux cas."
+    },
+    {
+      "id": "02_architecture",
+      "debut": 10.4,
+      "fin": 30.0,
+      "texte": "Au niveau trois, un orchestrateur confie chaque demande à un agent documentaire ou à un agent actions. Le modèle comprend et choisit ; le code calcule les dates, vérifie les règles du club, et rien n'est écrit sans la confirmation de l'utilisateur."
+    },
+    {
+      "id": "03_niveau0",
+      "debut": 30.4,
+      "fin": 44.3,
+      "texte": "Premier cas : la séance de fractionné de la semaine six du plan dix kilomètres. Seul, sans les documents du club, le modèle ne connaît pas ce plan."
+    },
+    {
+      "id": "04_niveau3",
+      "debut": 44.7,
+      "fin": 64.4,
+      "texte": "Au niveau trois, la demande part vers l'agent documentaire : cinq fois mille mètres à quatre-vingt-dix pour cent de VMA. La source est citée, et chaque réponse affiche son coût, en tokens et en secondes."
+    },
+    {
+      "id": "05_suivi",
+      "debut": 64.8,
+      "fin": 77.4,
+      "texte": "Une question de suivi, « et pour la semaine deux ? », est réécrite en question autonome avant d'être traitée."
+    },
+    {
+      "id": "06_abstention",
+      "debut": 77.8,
+      "fin": 91.1,
+      "texte": "Quand l'information n'est pas dans les documents, comme le nombre de membres du club, l'assistant le dit au lieu d'inventer."
+    },
+    {
+      "id": "07_tache",
+      "debut": 91.5,
+      "fin": 105.4,
+      "texte": "Maintenant, une tâche en plusieurs étapes : calculer l'allure cible pour dix kilomètres en cinquante minutes, et placer trois séances la semaine prochaine."
+    },
+    {
+      "id": "08_trace",
+      "debut": 105.8,
+      "fin": 131.4,
+      "texte": "La trace montre chaque étape. L'orchestrateur classe la demande comme une écriture. L'agent appelle l'outil de calcul d'allures avec le temps tel qu'il est écrit, et le code renvoie cinq minutes au kilomètre. Puis il lit la semaine du plan, et l'ajout des séances reste en attente de confirmation."
+    },
+    {
+      "id": "09_validee",
+      "debut": 131.8,
+      "fin": 150.9,
+      "texte": "Rien n'est écrit sans mon accord. Je confirme : les trois séances apparaissent dans le calendrier, que l'on peut exporter vers Google Agenda ou Outlook."
+    },
+    {
+      "id": "10_regle",
+      "debut": 151.3,
+      "fin": 180.1,
+      "texte": "Dernier cas : un fractionné mercredi prochain. Mardi porte déjà une séance intense, donc la règle R2 du club, vérifiée par le code, refuse. Le système calcule une version conforme, le vendredi, et me la propose."
+    },
+    {
+      "id": "11_conforme",
+      "debut": 180.5,
+      "fin": 194.4,
+      "texte": "Je confirme : la séance est ajoutée vendredi, dans le respect des règles du club."
+    },
+    {
+      "id": "12_resultats",
+      "debut": 194.8,
+      "fin": 219.4,
+      "texte": "Sur le même jeu de test, le RAG fait passer l'exactitude de huit à près de cent pour cent. Seul, le petit modèle local n'exploite pas ses documents ; l'orchestrateur corrige ce défaut, de vingt à quatre-vingt-douze pour cent. Avec GPT-6 Luna, il réduit surtout les tokens de vingt pour cent."
+    },
+    {
+      "id": "13_fin",
+      "debut": 220.2,
+      "fin": 225.4,
+      "texte": "Merci de votre attention."
+    }
+  ]
+}

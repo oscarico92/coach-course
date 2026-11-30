@@ -59,7 +59,8 @@ def main():
     audio_map = "[a]"
     if args.voix:
         cmd += ["-i", args.voix]
-        filters.append(f"[{len(segments)}:a]aresample=48000,apad,atrim=duration={total:.3f}[voix]")
+        filters.append(f"[{len(segments)}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=duration={total:.3f},apad=whole_dur={total:.3f}[voix]")
+        filters.append("[a]anullsink")   # son des séquences remplacé par la voix off
         audio_map = "[voix]"
     cmd += ["-filter_complex", ";".join(filters), "-map", "[v]", "-map", audio_map,
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-c:a", "aac", "-b:a", "160k",
