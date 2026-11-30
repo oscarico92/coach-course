@@ -17,7 +17,7 @@ construit en 4 niveaux comparés sur le même jeu de test.
 |---|---|
 | Code, `requirements.txt`, `.env.example` (aucune clé dans le dépôt) | ce dépôt ; `python eval.py` reproduit le tableau |
 | Protocole de test et résultats | `data/tests.jsonl` (52 cas, voir `data/TESTS.md`) ; résultats bruts par niveau et traces dans `resultats_finaux/` ; analyse dans `docs/RESULTATS.md` |
-| Rapport (4 pages, PDF) | `docs/RAPPORT.pdf`, généré depuis `docs/RAPPORT.md` par `scripts/build_rapport.sh` (pandoc + Chrome) |
+| Rapport (modèle ECE : garde, sommaire, 4 pages de contenu) | `docs/RAPPORT.pdf`, source Word `docs/RAPPORT.docx` ; version Markdown du même texte dans `docs/RAPPORT.md` |
 | Vidéo de démonstration (3 à 5 min) | montée par `scripts/montage_video.py` à partir de `video/clips/` et d'une capture de l'interface ; déroulé dans `docs/VIDEO.md` |
 
 ## Installation
